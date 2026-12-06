@@ -1,6 +1,28 @@
 # AI Creation Desk · AI 创作台
 
-AI 创作台（曾用名「流程台」和「光序台」）在 Windows 上集中索引已有的 ComfyUI 画布和 API 工作流。它使用现有 ComfyUI 实例、模型和自定义节点执行任务。
+**一款给 Windows 用户的 ComfyUI 工作台。** 集中管理已有工作流、素材和模型，填写参数后提交任务，在同一个窗口里查看进度和预览生成结果。
+
+[下载 Windows 安装包](https://github.com/tpos8/ai-creation-desk/releases/download/v1.7.1/AI-Creation-Desk-Setup-1.7.1.exe) · [下载便携版](https://github.com/tpos8/ai-creation-desk/releases/download/v1.7.1/AI-Creation-Desk-Portable-1.7.1.exe) · [观看 30 秒实机演示](https://github.com/tpos8/ai-creation-desk/releases/download/v1.7.1/AI-Creation-Desk-Demo-1080p.mp4) · [报告问题](https://github.com/tpos8/ai-creation-desk/issues)
+
+[![AI 创作台实机界面，点击查看 30 秒演示](docs/workbench.jpg)](https://github.com/tpos8/ai-creation-desk/releases/download/v1.7.1/AI-Creation-Desk-Demo-1080p.mp4)
+
+- **运行已有工作流** · 导入画布或 API JSON，输入素材、修改参数并保存预设。
+- **追踪任务与结果** · 查看队列、当前节点和失败详情，选择输出目录并预览生成的图片与视频。
+- **管理本机资源** · 查找工作流、素材和模型，使用本地 MCP 接口提交任务和查询状态。
+
+需要 64 位 Windows 和可用的 ComfyUI 实例。首次运行可自动识别常见 ComfyUI 安装，便携版需要 WebView2。实机演示使用已有的猫耳 MacBook 垫高架短片作为输入，展示从调节帧率到本地导出和预览的过程。
+
+如果创作台帮你省下了找工作流的时间，欢迎给仓库点个 Star。也欢迎在 Issues 分享你的使用场景。
+
+### English quick start
+
+AI Creation Desk is a Windows x64 workbench for your existing ComfyUI setup. Browse workflows, set inputs and parameters, submit jobs, follow their status, and preview the resulting media. The app also provides a local MCP interface for workflow and job controls.
+
+1. Start ComfyUI and open AI Creation Desk.
+2. Select or import a workflow and set its inputs and parameters.
+3. Run the workflow and open the result in the job history.
+
+[Windows installer](https://github.com/tpos8/ai-creation-desk/releases/download/v1.7.1/AI-Creation-Desk-Setup-1.7.1.exe) · [Portable EXE](https://github.com/tpos8/ai-creation-desk/releases/download/v1.7.1/AI-Creation-Desk-Portable-1.7.1.exe) · [Demo video](https://github.com/tpos8/ai-creation-desk/releases/download/v1.7.1/AI-Creation-Desk-Demo-1080p.mp4)
 
 ## 下载与安装
 
@@ -14,7 +36,7 @@ AI 创作台（曾用名「流程台」和「光序台」）在 Windows 上集�
 
 ## 使用
 
-1. 双击 **AI-Creation-Desk-Portable 文件**。默认连接这台电脑正在使用的 8188 实例，并索引已发现的 ComfyUI 和 H3 项目工作流目录。
+1. 双击 **AI-Creation-Desk-Portable 文件**。默认连接本机 8188 端口，并索引已发现的 ComfyUI 工作流目录。
 2. 从「工作流库」按名称搜索或用图片、视频、音频筛选。可添加本机目录，或导入画布 JSON、API JSON。
 3. 在右侧填写提示词、选择素材、调整常用和高级参数。保存的预设仅用于该工作流。点「运行工作流」将任务交给 ComfyUI。
 4. 在「运行记录」查看状态和产物。选择工作流时可打开「原生画布」编辑连线、动态控件和子图。
@@ -46,7 +68,7 @@ AI 创作台（曾用名「流程台」和「光序台」）在 Windows 上集�
 - 每个模型文件右侧都有「删除」。确认框会显示文件名、类型、大小和完整路径。点「确认删除」后，AI 创作台会将该文件移入 Windows 回收站。
 - 「管理目录」中的「取消索引」只适用于手动添加的目录，模型文件会保留。MCP 的模型查询接口为只读。
 
-「连接与 MCP」可以切换本机实例和管理索引目录。这台电脑的默认 8188 实例离线时，启动按钮会调用原有 SSD 启动脚本。运行时需要 Windows 的 Edge WebView2 Runtime。64 位 Windows 便携版自带 .NET 运行时。
+「连接与 MCP」可以切换本机实例和管理索引目录。可先启动自己的 ComfyUI，再在此页设置连接地址。运行时需要 Windows 的 Edge WebView2 Runtime。64 位 Windows 便携版自带 .NET 运行时。
 
 工作台会按当前 ComfyUI 实例显示缺失节点和提交错误。自定义节点、模型以及第三方付费 API 的可用性由该实例决定。部分动态控件和连线需要用原生画布操作。工作流库保存路径索引，预设和历史记录保存在 %LOCALAPPDATA%\WorkflowDesk。单独导入 JSON 时会复制到该目录的 Imports 文件夹。
 
