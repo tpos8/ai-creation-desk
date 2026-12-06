@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>WorkflowDesk</AssemblyName>
+    <ApplicationIcon>Guangxu.ico</ApplicationIcon>
+    <RootNamespace>WorkflowDesk</RootNamespace>
+    <Product>AI 创作台</Product>
+    <Description>管理本地 AI 工作流、模型和创作素材</Description>
+    <Version>1.7.1</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="1.4.2" />
+    <PackageReference Include="System.Management" Version="9.0.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <EmbeddedResource Include="Ui/index.html;Ui/style.css;Ui/app.js;Ui/media.css;Ui/media.js;Ui/jobs.js;Ui/models.js;Ui/Guangxu.png" />
+    <EmbeddedResource Include="WorkflowNames.json;Guangxu.ico" />
+  </ItemGroup>
+  <Target Name="RemoveUnusedWebViewWpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)'=='Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

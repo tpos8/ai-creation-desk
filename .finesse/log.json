@@ -1,0 +1,6 @@
+[
+  {"register":"product","surface":"workflow catalog, parameter form and execution monitor","shell":"sidebar with catalog and inspector","palette":"sage neutrals, evergreen accent","imagery":"output previews only"},
+  {"register":"product","surface":"output and asset galleries","shell":"media grid and file detail, with an asset picker from workflow parameters","palette":"inherited sage neutrals and evergreen accent","imagery":"actual local media thumbnails and previews"},
+  {"register":"product","surface":"live task status, failure details and output settings","shell":"active jobs in the existing sidebar, progress and output state in task details","palette":"evergreen progress with existing warning and error colors"},
+  {"register":"product","surface":"local model inventory","shell":"file list with model type, disk size, and separate reveal and delete actions","palette":"inherited sage with red confirmation action"}
+]

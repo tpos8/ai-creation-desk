@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>AI 创作台</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="工作台导航">
+    <div class="brand"><img class="brand-mark" src="data:image/png;base64,/*__BRAND_MARK__*/" alt="" width="40" height="40"><div><strong>AI 创作台</strong><span>本地生成与管理</span></div></div>
+    <div class="nav-caption">工作区</div>
+    <nav id="nav" aria-label="工作区"></nav>
+    <div class="rail-bottom">
+      <div class="rail-engine">
+        <div class="rail-status"><i id="rail-dot" class="dot"></i><strong>ComfyUI 引擎</strong></div>
+        <p id="rail-host">正在检查连接</p>
+        <div id="rail-queue" class="queue"></div>
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span>本机工作区</span><span class="slash">/</span><strong id="crumb">工作流库</strong></div>
+      <div class="top-actions"><button class="status" id="engine-status" data-action="settings">检查连接中</button><button class="button primary" data-action="import"><span id="import-icon"></span>导入工作流</button></div>
+    </header>
+    <div class="main-scroll">
+      <div id="page" class="page"></div>
+    </div>
+  </main>
+</div>
+<dialog id="preset-dialog">
+  <form id="preset-form">
+    <h2>保存参数预设</h2>
+    <p class="muted">以后运行同一工作流时可直接选用。</p>
+    <label for="preset-name">预设名称</label>
+    <input id="preset-name" name="name" maxlength="60" required autocomplete="off" placeholder="例如 竖屏 5 秒">
+    <div class="dialog-actions"><button type="button" class="button" data-action="closePreset">取消</button><button class="button primary" type="submit">保存</button></div>
+  </form>
+</dialog>
+<dialog id="workflow-rename" aria-labelledby="workflow-rename-heading">
+  <form id="workflow-name-form">
+    <h2 id="workflow-rename-heading">修改工作流名称</h2>
+    <p class="muted original-workflow-name" id="workflow-original-name"></p>
+    <label for="workflow-name">显示名称</label>
+    <input id="workflow-name" maxlength="80" required autocomplete="off">
+    <div class="dialog-actions">
+      <button type="button" class="button quiet" data-action="restoreWorkflowName">恢复默认名称</button>
+      <button type="button" class="button" data-action="closeWorkflowName">取消</button>
+      <button type="submit" class="button primary">保存名称</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" aria-live="polite" hidden></div>
+<dialog id="media-sources" class="media-dialog"></dialog>
+<dialog id="media-picker" class="media-dialog"></dialog>
+<dialog id="job-failure" class="job-failure" aria-labelledby="job-failure-title"></dialog>
+<dialog id="model-folders" class="media-dialog"></dialog>
+<dialog id="model-delete-confirm" class="model-delete-dialog" aria-labelledby="model-delete-heading"></dialog>
+<script>/*__MEDIA_SCRIPT__*/</script>
+<script>/*__JOBS_SCRIPT__*/</script>
+<script>/*__SCRIPT__*/</script>
+<script>/*__MODELS_SCRIPT__*/</script>
+</body>
+</html>
